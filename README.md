@@ -1,62 +1,39 @@
-# Bitácora Escolar — Backend y Aplicación Móvil (DSY1105)
+﻿# Backend Bitacora Escolar
 
-Proyecto académico desarrollado para la asignatura **DSY1105 (Desarrollo de Aplicaciones Móviles)** en Duoc UC[cite: 3, 8], compuesto por una aplicación móvil Android en Kotlin/Jetpack Compose y un servicio backend en Java Spring Boot conectado a MySQL[cite: 2, 11].
+Backend desarrollado con Java, Spring Boot y MariaDB para la aplicacion movil Bitacora Escolar.
 
-## Integrantes y distribución del trabajo
-- **Darío Silva:** Configuración inicial con MySQL, base del CRUD en el backend Spring Boot y manejo de respuestas HTTP (`201`, `204`, entre otras).
-- **Matías:** Modificaciones y desarrollo del frontend en Android Studio (interfaz en Jetpack Compose, arquitectura MVVM, integración con Retrofit y pruebas unitarias)[cite: 2, 11].
-- **Diego Norambuena:** Finalización del APK firmado (`.apk` y `.jks`) y cierre de los últimos detalles del proyecto.
+## Funcionalidades
 
-## Arquitectura y estructura del proyecto
+- Autenticacion mediante JWT.
+- Gestion de usuarios docentes y estudiantes.
+- Creacion y publicacion de bitacoras.
+- Seleccion y almacenamiento del curso del estudiante.
+- Filtrado de bitacoras por curso.
+- Gestion de registros y borradores.
+- Almacenamiento de evidencias fotograficas.
+- Retroalimentacion docente.
+- Integracion mediante API REST con Android.
 
-### Backend (`backend_Bitacora`)
-- **Paquete base:** `cl.duoc.educacional`[cite: 16]
-- **Puerto de ejecución:** `8080` (`http://localhost:8080`)
-- **Componentes principales:**
-    - `EducacionalApplication`: clase principal de Spring Boot[cite: 16].
-    - `Registro`: entidad JPA persistida en base de datos[cite: 16].
-    - `RegistroRepository`: repositorio con Spring Data JPA[cite: 16].
-    - `RegistroController`: controlador REST expuesto bajo `/api/registros`[cite: 16].
-- **Base de datos:** MySQL en `localhost:3306`, base `educacional` (`createDatabaseIfNotExist=true`, usuario `root`, contraseña vacía, `spring.jpa.hibernate.ddl-auto=update`)[cite: 16].
+## Requisitos
 
-### Aplicación Android (`proyecto_semestral_dsy1105`)
-- **Tecnologías:** Kotlin, Jetpack Compose, Material Design 3 y arquitectura MVVM (`Screen`, `ViewModel`, `UiState`, `Repository`, `Model`)[cite: 2, 11].
-- **Red y persistencia:** Consumo del backend propio vía Retrofit (`http://10.0.2.2:8080/` en emulador), integración de API externa y persistencia local cuando corresponde[cite: 2, 4, 11].
-- **Pruebas unitarias:** Implementadas en `src/test` con JUnit / MockK / Kotest[cite: 2, 11, 15].
+- Java compatible con la version indicada en pom.xml.
+- Maven.
+- XAMPP con MariaDB.
 
-## Endpoints y APIs utilizadas
+## Configuracion
 
-### Endpoints propios del backend (`http://localhost:8080/api/registros`)
-- `GET /api/registros` — Obtiene el listado de registros[cite: 16].
-- `GET /api/registros/{id}` — Consulta un registro por su `id` (`200 OK` o `404 Not Found`)[cite: 16].
-- Operaciones CRUD adicionales del backend (incluyendo respuestas como `201 Created` y `204 No Content`): `[Completar: Verificar y detallar rutas exactas POST/PUT/DELETE en RegistroController]`[cite: 2, 16]
+- Puerto del backend: 8080.
+- Puerto de MariaDB: 3306.
+- Base de datos: Bitacora.
+- Configurar JWT_SECRET con una clave valida y segura.
+- Variables opcionales: DB_USERNAME y DB_PASSWORD.
 
-### API externa (Retrofit)
-- `[Completar: URL base, endpoints y propósito de la API externa consumida desde la app]`[cite: 2, 11]
+## Ejecucion
 
-## Pasos para ejecutar la solución
+Iniciar MariaDB desde XAMPP, configurar las variables de entorno y ejecutar:
 
-1. **Levantar MySQL (XAMPP):**
-    - Inicia el servicio **MySQL** desde XAMPP en el puerto `3306`[cite: 16].
-    - La base de datos `educacional` se crea automáticamente al iniciar si no existe (`usuario: root`, sin contraseña)[cite: 16].
-2. **Ejecutar el backend (Spring Boot):**
-    - Abre `backend_Bitacora` en IntelliJ IDEA y ejecuta `EducacionalApplication`, o desde consola con:
-      ```cmd
-      mvnw.cmd spring-boot:run
-      ```
-    - Verifica que el servidor inicie en el puerto `8080`.
-3. **Ejecutar la aplicación Android:**
-    - Abre `proyecto_semestral_dsy1105` en Android Studio[cite: 15].
-    - Si el IDE pide seleccionar JVM para Gradle, utiliza **JVM 21**[cite: 14].
-    - Ejecuta en un emulador Android (usando `http://10.0.2.2:8080/`) o dispositivo físico en la misma red[cite: 4].
-4. **Ejecutar pruebas unitarias:**
-    - Ejecuta los tests desde Android Studio (`src/test`) o por consola:
-      ```cmd
-      gradlew.bat test
-      ```
+    .\mvnw.cmd spring-boot:run
 
-## APK firmado y credenciales de demostración
-- **APK firmado:** `[Completar: Nombre y ruta del archivo .apk en el repositorio]`[cite: 2, 11]
-- **Keystore (`.jks`):** `[Completar: Nombre y ruta del archivo .jks de demostración]`[cite: 2, 11]
-- **Claves de demostración académica:** `1234` y `123456` *(verificar cuál corresponde a Keystore password y Key password, además del alias del `.jks`)*[cite: 2, 11]
-- **Evidencia y planificación:** `[Completar: Enlace a Trello y ubicación de la captura del APK firmado]`[cite: 2, 11]
+## Frontend
+
+https://github.com/pythoncru/proyecto_semestral_dsy1105

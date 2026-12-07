@@ -1,4 +1,5 @@
 ﻿# Backend Bitacora Escolar
+# Integrantes : Darío Silva , Matias Navarrete
 
 Backend desarrollado con Java, Spring Boot y MariaDB para la aplicacion movil Bitacora Escolar.
 
@@ -29,6 +30,17 @@ Backend desarrollado con Java, Spring Boot y MariaDB para la aplicacion movil Bi
 - Variables opcionales: DB_USERNAME y DB_PASSWORD.
 
 ## Ejecucion
+## Generar Clave en PowerShell:
+$bytes = New-Object byte[] 64
+$rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+[Convert]::ToBase64String($bytes)
+
+# Pégala en JWT_SECRET dentro de la configuración de ejecución del backend
+(arriba a la derecha dice Current File junto al botón de play; haz clic ahí → Edit Configurations... 
+→ busca Environment variables 
+→ pon JWT_SECRET=g9974xmxhNJsr62Ec0QEz/HsBc/9LKVY2wX6kmrVzR0laDTr2Bap2tGP7cat4uqRw1nzY30o/uySNMZY6szhEg== 
+→ Apply → OK).
 
 Iniciar MariaDB desde XAMPP, configurar las variables de entorno y ejecutar:
 
